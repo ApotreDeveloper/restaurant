@@ -8,8 +8,9 @@ Follow these steps to configure the backend and create your first admin user.
 1. **Create a Project**: Go to [Supabase](https://supabase.com) and create a new project.
 2. **Database Schema**:
    - Go to the **SQL Editor**.
-   - Copy the content of `supabase/migrations/001_initial_schema.sql` and run it.
-   - This creates all necessary tables (restaurants, menu, orders, etc.) and sets up Row Level Security (RLS).
+   - Run `supabase/migrations/001_initial_schema.sql` first.
+   - Then run `supabase/migrations/002_site_preferences.sql`.
+   - These scripts create all necessary tables (restaurants, menu, orders, site_preferences, etc.) and set up Row Level Security (RLS).
 
 3. **Seed Data**:
    - Run the content of `supabase/seed.sql` to populate the database with initial data.
@@ -70,3 +71,4 @@ To enable live updates on the Dashboard:
 - **Images not loading**: Check CORS settings in Supabase Storage or ensure buckets are Public.
 - **Login fails**: Check the browser console. If "Invalid login credentials", verify the user exists in Auth.
 - **RLS Errors**: If you see "permission denied" in the console network tab, check your RLS policies in the Table Editor.
+- **`PGRST205` on `site_preferences`**: this means migration `002_site_preferences.sql` has not been executed on your Supabase project yet.
