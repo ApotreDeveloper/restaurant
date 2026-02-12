@@ -49,6 +49,7 @@ const PreferencesSettings: React.FC = () => {
   const fetchPreferences = async () => {
     setLoading(true);
     const result = await getSitePreferences();
+
     if (result.success && result.data) {
       reset({
         language: result.data.language,
@@ -65,7 +66,14 @@ const PreferencesSettings: React.FC = () => {
         free_delivery_threshold: result.data.order_settings?.free_delivery_threshold ?? 0,
         prep_time: result.data.order_settings?.prep_time ?? 30
       });
+
+      if ('warning' in result && result.warning) {
+        showError(result.warning);
+      }
+    } else if (!result.success) {
+      showError(result.error || 'Erreur lors du chargement des préférences');
     }
+
     setLoading(false);
   };
   
